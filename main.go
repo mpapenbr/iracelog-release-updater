@@ -31,7 +31,8 @@ func main() {
 		if *event.Action == "published" {
 			c, err := bitbucket.NewBasicAuth(
 				os.Getenv("BITBUCKET_APP_USER"),
-				os.Getenv("BITBUCKET_APP_PASSWORD"))
+				os.Getenv("BITBUCKET_APP_PASSWORD"),
+			)
 			if err != nil {
 				log.Printf("Could not create Bitbucket basic auth: %v\n", err)
 				return nil

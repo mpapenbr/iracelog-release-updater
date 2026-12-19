@@ -57,7 +57,8 @@ func handleGithub(
 			repoOwner,
 			update.Repo,
 			toUpdateFile,
-			&github.RepositoryContentGetOptions{})
+			&github.RepositoryContentGetOptions{},
+		)
 		if err != nil {
 			log.Printf("error reading source: %+v\n", err)
 			continue
@@ -80,7 +81,8 @@ func handleGithub(
 					Message: github.String(message),
 					SHA:     github.String(*content.SHA),
 					Branch:  &targetBranch,
-				})
+				},
+			)
 			if err != nil {
 				log.Printf("error updating %s: %+v\n", toUpdateFile, err)
 				continue
@@ -103,7 +105,8 @@ func handleBitbucket(
 			&bitbucket.RepositoryBlobOptions{
 				Owner:    "mpapenbr",
 				RepoSlug: update.Repo, Path: toUpdateFile, Ref: targetBranch,
-			})
+			},
+		)
 		if err != nil {
 			log.Printf("error reading source: %+v\n", err)
 			continue
@@ -129,7 +132,8 @@ func handleBitbucket(
 					Files:    []bitbucket.File{{Path: f.Name(), Name: toUpdateFile}},
 					Branch:   targetBranch,
 					Message:  message,
-				}); err != nil {
+				},
+			); err != nil {
 				log.Printf("error upload file to bitbucket: %+v\n", err)
 			}
 			log.Printf("Deleting temp file %s\n", f.Name())
