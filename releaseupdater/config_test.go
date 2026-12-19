@@ -1,3 +1,4 @@
+//nolint:goconst // explicit testcode
 package releaseupdater
 
 import (

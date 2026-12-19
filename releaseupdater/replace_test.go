@@ -1,4 +1,4 @@
-//nolint:funlen,lll //ok for these tests
+//nolint:funlen,lll,goconst //ok for these tests
 package releaseupdater
 
 import (
@@ -80,7 +80,8 @@ func TestReplaceVersionString(t *testing.T) {
 			if got := ReplaceVersionString(
 				tt.args.content,
 				tt.args.regex,
-				tt.args.newVersion); !reflect.DeepEqual(got, tt.want) {
+				tt.args.newVersion,
+			); !reflect.DeepEqual(got, tt.want) {
 				t.Errorf("ReplaceVersion() = <%v>, want <%v>", got, tt.want)
 			}
 		})
